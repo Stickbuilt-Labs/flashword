@@ -31,7 +31,7 @@ import {
 import { AppHeader } from '@/components/app-header';
 
 // A type for the puzzles listed on the home page, which might have less data
-type PuzzleListing = Pick<PuzzleDoc, 'title' | 'size' | 'status' | 'grid' | 'entries' | 'slug'> & { id: string, completion: number };
+type PuzzleListing = Pick<PuzzleDoc, 'title' | 'size' | 'status' | 'grid' | 'entries' | 'slug' | 'puzzleType'> & { id: string, completion: number };
 
 type SortOption = {
     field: 'updatedAt' | 'createdAt' | 'title' | 'size';
@@ -148,12 +148,13 @@ export default function HomePage() {
             status: data.status || 'draft',
             grid: data.grid,
             entries: data.entries,
+            puzzleType: data.puzzleType ?? 'crossword',
             slug: data.slug,
             createdAt: data.createdAt?.toDate(),
             updatedAt: data.updatedAt?.toDate(),
             completion: calculateCompletion(data)
           }
-      }) as (PuzzleListing & { createdAt: Date, updatedAt: Date });
+      });
       setAllPuzzles(userPuzzles);
     } catch (error) {
       console.error('Error fetching puzzles:', error);

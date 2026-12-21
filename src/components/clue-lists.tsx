@@ -55,7 +55,7 @@ export function ClueLists({
           return (
             <div
               key={loadingKey}
-              ref={(el) => clueRefs.current.set(loadingKey, el)}
+              ref={(el) => { clueRefs.current.set(loadingKey, el); }}
               className={cn(
                 'p-3 rounded-lg transition-colors',
                 isSelected ? 'bg-orange-100/80 dark:bg-orange-900/40' : 'bg-card'

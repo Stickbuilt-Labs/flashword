@@ -9,7 +9,7 @@ interface CrosswordGridPlayProps {
   grid: Grid;
   size: number;
   onCharChange: (row: number, col: number, char: string, direction?: Direction) => void;
-  selectedClue: { number: number; direction: 'across' | 'down' } | null;
+  selectedClue: Entry | null;
   currentClueDetails: Entry | null;
   onSelectClue: (clue: Entry) => void;
   clues: { across: Entry[], down: Entry[] };
