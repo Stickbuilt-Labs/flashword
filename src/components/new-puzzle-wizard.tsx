@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo, useEffect, Fragment } from 'react';
+import { useState, useCallback, useMemo, useEffect, Fragment } from 'react';
 import { getAuth, onAuthStateChanged, User, signOut } from 'firebase/auth';
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import Link from 'next/link';
@@ -97,28 +97,34 @@ export function NewPuzzleWizard({ onStartBuilder, onLoad }: NewPuzzleWizardProps
       setUser(user);
       if (user) {
         setIsAuthDialogOpen(false);
-        if (attemptedBuild) {
-            startBuilding();
-            setAttemptedBuild(false);
-        }
       }
     });
     return () => unsubscribe();
-  }, [attemptedBuild]);
+  }, []);
 
 
-  const startBuilding = async () => {
+  const startBuilding = useCallback(async () => {
     const newPuzzleId = await crossword.createAndSaveDraft();
     if (newPuzzleId) {
         onStartBuilder({
             id: newPuzzleId,
+            status: 'draft',
+            author: user?.displayName || 'Anonymous',
+            puzzleType: 'crossword',
             title: crossword.title,
             size: crossword.size,
             grid: crossword.grid,
             clues: crossword.clues,
         });
     }
-  }
+  }, [crossword, onStartBuilder, user]);
+
+  useEffect(() => {
+    if (user && attemptedBuild) {
+      setAttemptedBuild(false);
+      void startBuilding();
+    }
+  }, [user, attemptedBuild, startBuilding]);
 
   const handleNext = () => {
     if (step === 1) { // Move from Size to Design
@@ -236,12 +242,12 @@ export function NewPuzzleWizard({ onStartBuilder, onLoad }: NewPuzzleWizardProps
       case 1:
         return (
           <div className="space-y-4">
-            <p>Welcome to the FlashWord puzzle builder! This wizard will guide you through the initial setup of your crossword. Here's what to expect:</p>
+            <p>Welcome to the FlashWord puzzle builder! This wizard will guide you through the initial setup of your crossword. Here&apos;s what to expect:</p>
             <ul className="space-y-2 list-disc list-inside">
                 <li><b>Step 1: Choose Grid Size.</b> Select a standard or custom size for your puzzle.</li>
                 <li><b>Step 2: Design Pattern.</b> Create the layout of black and white squares for your grid.</li>
                 <li><b>Step 3: Fill Theme Answers.</b> Manually enter your longest answers or use the AI random fill.</li>
-                 <li><b>Step 4: Review & Confirm.</b> Once the setup is complete, you'll move to the main builder to write clues and fill in the answers.</li>
+                 <li><b>Step 4: Review & Confirm.</b> Once the setup is complete, you&apos;ll move to the main builder to write clues and fill in the answers.</li>
             </ul>
           </div>
         );
@@ -264,17 +270,17 @@ export function NewPuzzleWizard({ onStartBuilder, onLoad }: NewPuzzleWizardProps
             <p>A good theme is the heart of a memorable crossword. Here are some tips:</p>
             <ul className="space-y-2 list-disc list-inside">
               <li><b>Themers:</b> These are the longest entries, often symmetrical, that share a common idea.</li>
-              <li><b>The "Revealer":</b> Often, one of the theme answers explains the gimmick. A solver might not get it at first, but it provides an "aha!" moment that helps solve the other themers.</li>
+              <li><b>The &quot;Revealer&quot;:</b> Often, one of the theme answers explains the gimmick. A solver might not get it at first, but it provides an &quot;aha!&quot; moment that helps solve the other themers.</li>
               <li><b>Wordplay:</b> Themes often rely on puns, shared categories, or other clever wordplay.</li>
-              <li><b>Random Fill:</b> Use the "Random Fill" button to get a head start with valid, interlocking words.</li>
+              <li><b>Random Fill:</b> Use the &quot;Random Fill&quot; button to get a head start with valid, interlocking words.</li>
             </ul>
           </div>
         );
        case 4:
         return (
           <p>
-            You're almost there! Please review your puzzle's configuration below. If everything looks correct,
-            click "Start Building" to proceed to the main editor where you can write clues and finalize your puzzle.
+            You&apos;re almost there! Please review your puzzle&apos;s configuration below. If everything looks correct,
+            click &quot;Start Building&quot; to proceed to the main editor where you can write clues and finalize your puzzle.
             You can still go back to previous steps to make changes.
           </p>
         );

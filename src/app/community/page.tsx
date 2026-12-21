@@ -29,6 +29,7 @@ async function getPublishedPuzzlesAction(): Promise<{ success: boolean, data?: P
                 createdAt: data.publishedAt.toDate(),
                 grid: data.grid, // For preview on the card
                 entries: [], // Not needed for listing
+                puzzleType: data.puzzleType ?? 'crossword',
                 slug: data.slug,
             };
         });

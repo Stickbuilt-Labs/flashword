@@ -50,7 +50,7 @@ export function ClueListPlay({
             {clues[direction].map((clue) => (
             <li
                 key={clue.id}
-                ref={(el) => clueRefs.current.set(`${clue.number}-${direction}`, el)}
+                ref={(el) => { clueRefs.current.set(`${clue.number}-${direction}`, el); }}
                 className={cn(
                     "p-2 rounded-md cursor-pointer transition-colors",
                     selectedClue?.id === clue.id ? 'bg-orange-100 dark:bg-orange-900/40' : 'hover:bg-muted'

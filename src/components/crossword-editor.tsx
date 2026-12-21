@@ -76,6 +76,7 @@ export function CrosswordEditor({ puzzleId }: CrosswordEditorProps) {
             size: docData.size,
             grid: newGrid,
             clues: newClues,
+            puzzleType: docData.puzzleType ?? 'crossword',
             status: docData.status,
             slug: docData.slug,
             createdAt: docData.createdAt?.toDate(),

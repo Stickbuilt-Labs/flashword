@@ -1,4 +1,4 @@
 import PlayBySlug from './play-by-slug-client';
-export default function Page({ params }: { params: { slug: string } }) {
-  return <PlayBySlug slug={params.slug} />;
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  return <PlayBySlug slug={(await params).slug} />;
 }
